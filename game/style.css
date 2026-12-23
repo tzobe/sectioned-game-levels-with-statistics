@@ -80,3 +80,12 @@ svg.line{width:100%;height:150px;display:block;touch-action:pan-y}svg.line text{
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.kv b{display:block;font:800 30px/1 'Grenze Gotisch',serif}.kv span{font-size:13px;color:var(--soft)}
 .sw{display:flex;justify-content:space-between;align-items:center;min-height:46px}.sw button{min-width:76px;min-height:44px;border:2px solid var(--line);border-radius:10px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* motion and level art */
+.sheet .scene{width:calc(100% + 36px);margin:-20px -18px 0;height:210px;object-fit:cover;object-position:50% 22%;border-bottom:3px solid var(--line);display:block}
+.plate .log{grid-column:2;justify-self:start;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.doors{position:absolute;inset:0;overflow:hidden;z-index:1}.doors i{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,#1c1b26 0 5px,transparent 5px 25%),repeating-linear-gradient(#1c1b26 0 5px,transparent 5px 12.5%),#f0e2c4;border:9px solid #54331d;transition:transform .9s cubic-bezier(.7,0,.2,1)}.doors i:nth-child(1){left:0}.doors i:nth-child(2){right:0}
+.doors.open i:nth-child(1){transform:translateX(-101%)}.doors.open i:nth-child(2){transform:translateX(101%)}
+.doors p{position:absolute;left:8%;right:8%;top:38%;background:#c8391f;color:#fff6e2;border:4px solid #1c1b26;padding:16px 14px;text-align:center;transition:opacity .25s;font-size:16px;font-weight:700}.doors p b{display:block;font:800 34px/1.05 'Grenze Gotisch',serif}.doors.open p{opacity:0}
+.story>img{animation:drift 14s ease-out both}@keyframes drift{from{transform:scale(1.14)}to{transform:none}}.story{overflow:hidden}.story .tx{background:#12121c}.story .who svg{animation:rise .7s ease-out both}@keyframes rise{from{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){.doors i{transition:none}}
