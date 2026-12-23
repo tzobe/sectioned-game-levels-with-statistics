@@ -1,4 +1,4 @@
-// Objects: [id, name, riddle, chapters, scale, width, height, 24x24 hit mask as hex]. Same order as the sprite sheets (9 x 9 cells of 224px).
+// Objects: [id, name, riddle, chapters, scale, width, height, 24x24 hit mask as hex]. Same order as the sprite sheets (5 x 5 cells of 224px).
 const ITEMS=[
 ["torii","Torii gate","Walk under it and the ordinary world stays behind.","124",1.2,218,191,"e00007ff00ffffffff7ffffe7ffffe7ffffe0ffff00f3cf00f3cf01ffff81ffffc1ffffc1ffff80f00f00f00f81f00f81f00781e00781e00781e00781e00781e00781e00781e007c"],
 ["katana","Katana","Folded a thousand times, drawn only once.","24",1.2,218,216,"00000200000700000f00000f00001e00003c0000780000f80001f00003e00007c0000f80001f00003e00007c0000f80019f0003fe0003fc0007f0000ff00007f0000780000200000"],

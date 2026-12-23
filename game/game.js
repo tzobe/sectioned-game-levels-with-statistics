@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#$
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ID=Object.fromEntries(ITEMS.map((x,i)=>[x[0],i]));
 const MASK=ITEMS.map(x=>{const b=new Uint8Array(576);for(let i=0;i<144;i++){const v=parseInt(x[7][i],16);for(let k=0;k<4;k++)b[i*4+k]=v>>(3-k)&1}return b});
-const sp=(i,c='')=>{if(typeof i=='string')i=ID[i];const s=i/81|0,o=i%81;return `<span class="sp ${c}" style="background-image:url(sprites-${s}.webp);background-position:${o%9*12.5}% ${(o/9|0)*12.5}%"></span>`};
+const sp=(i,c='')=>{if(typeof i=='string')i=ID[i];const s=i/25|0,o=i%25;return `<span class="sp ${c}" style="background-image:url(art-${s}.webp);background-position:${o%5*25}% ${(o/5|0)*25}%"></span>`};
 const fmt=t=>{t=Math.max(0,Math.round(t));return (t/60|0)+':'+String(t%60).padStart(2,'0')};
 const day=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const shuf=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -68,11 +68,13 @@ function pickTargets(c,obj,kinds,R,land){const ban=new Set([...BACKDROP,...({tor
  const out=[];for(const d of[200,120,0])for(const o of cand){if(out.length>=c.n)break;if(!out.includes(o)&&out.every(p=>Math.hypot(p.x-o.x,p.y-o.y)>d))out.push(o)}return out}
 
 /* ---------- drawing ---------- */
-const sheets=[];const loadSheets=Promise.all([0,1,2].map(i=>new Promise((ok,no)=>{const m=new Image;m.onload=ok;m.onerror=no;m.src=`sprites-${i}.webp`;sheets[i]=m})));
 const loadImg=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=no;m.src=u});
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const tmp=mkc(260,260),tx=tmp.getContext('2d'),shc=mkc(260,260),sx=shc.getContext('2d');
-function drawObj(g,o){const it=ITEMS[o.i],s=o.i/81|0,q=o.i%81,W=it[5],H=it[6],ox=q%9*224+(224-W)/2,oy=(q/9|0)*224+(224-H)/2;
+// Each sheet is copied whole into a canvas of its true size, and objects are cut from that copy.
+// Cutting straight from the image goes wrong on iPhones, which may hold a shrunken version of it.
+const SHEET=1120,sheets=[];const loadSheets=Promise.all(Array.from({length:Math.ceil(ITEMS.length/25)},async(_,i)=>{const m=await loadImg(`art-${i}.webp`),c=mkc(SHEET,SHEET);c.getContext('2d').drawImage(m,0,0,SHEET,SHEET);sheets[i]=c}));
+const shc=mkc(260,260),sx=shc.getContext('2d');
+function drawObj(g,o){const it=ITEMS[o.i],s=o.i/25|0,q=o.i%25,W=it[5],H=it[6],ox=q%5*224+(224-W)/2,oy=(q/5|0)*224+(224-H)/2;
  sx.globalCompositeOperation='source-over';sx.clearRect(0,0,260,260);sx.drawImage(sheets[s],ox,oy,W,H,0,0,W,H);sx.globalCompositeOperation='source-in';sx.fillStyle='#14131f';sx.fillRect(0,0,260,260);
  g.save();g.translate(o.x+9,o.y+8);g.rotate(o.r);g.scale(o.f,1);g.globalAlpha=.32;g.drawImage(shc,0,0,W,H,-o.w/2,-o.h/2,o.w,o.h);g.restore();
  g.save();g.translate(o.x,o.y);g.rotate(o.r);g.scale(o.f,1);g.drawImage(sheets[s],ox,oy,W,H,-o.w/2,-o.h/2,o.w,o.h);const dk=(1-o.d)*.3;if(dk>.02){g.globalAlpha=dk;g.drawImage(shc,0,0,W,H,-o.w/2,-o.h/2,o.w,o.h)}g.restore()}

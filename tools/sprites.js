@@ -5,7 +5,7 @@ const cus=require('./custom.js').split('\n').map(l=>{const p=l.split('|');const[
  return{id,n,c,r,s:+s,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-6 -6 112 112"><g stroke="#1c1b26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${g}</g></svg>`,own:1}});
 const ic=i=>`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="-1.5 -1.5 35 35">${j.icons[i].body}</svg>`;
 const fl=fs.readFileSync(__dirname+'/items.txt','utf8').trim().split('\n').map(l=>{const[id,n,c,r,s]=l.split('|');if(!j.icons[id]){console.log('MISSING',id);return}return{id,n,c,r,s:+(s||1),svg:ic(id)}}).filter(Boolean);
-const list=[...cus,...fl];const C=224,N=9;
+const list=[...cus,...fl];const C=224,N=5; // keep sheets small (1120px): iPhones shrink very large images in memory
 (async()=>{const b=await chromium.launch();// one page per sheet, in parallel
 const parts=[];for(let i=0;i<list.length;i+=N*N)parts.push(list.slice(i,i+N*N));
 const done=await Promise.all(parts.map(async part=>{const p=await b.newPage();p.on('console',m=>console.log(m.text()));
@@ -43,7 +43,7 @@ return p.evaluate(async({L,C,N,PAL})=>{
  return{meta,sheets:sheets.map(s=>s.toDataURL('image/webp',.9))}},{L:part,C,N,PAL})}));
 const res={meta:done.flatMap(d=>d.meta),sheets:done.flatMap(d=>d.sheets)};
 const out=__dirname+'/../game/';
-res.sheets.forEach((s,i)=>{const f=Buffer.from(s.split(',')[1],'base64');fs.writeFileSync(out+`sprites-${i}.webp`,f);console.log(i,f.length)});
-fs.writeFileSync(out+'items.js','// Objects: [id, name, riddle, chapters, scale, width, height, 24x24 hit mask as hex]. Same order as the sprite sheets (9 x 9 cells of 224px).\nconst ITEMS=[\n'+list.map((i,k)=>JSON.stringify([i.id,i.n,i.c,i.r,i.s,...res.meta[k]])).join(',\n')+'\n];\n');
+res.sheets.forEach((s,i)=>{const f=Buffer.from(s.split(',')[1],'base64');fs.writeFileSync(out+`art-${i}.webp`,f);console.log(i,f.length)});
+fs.writeFileSync(out+'items.js','// Objects: [id, name, riddle, chapters, scale, width, height, 24x24 hit mask as hex]. Same order as the sprite sheets (5 x 5 cells of 224px).\nconst ITEMS=[\n'+list.map((i,k)=>JSON.stringify([i.id,i.n,i.c,i.r,i.s,...res.meta[k]])).join(',\n')+'\n];\n');
 const ids=list.map(i=>i.id);console.log(list.length,'dups',ids.filter((x,i)=>ids.indexOf(x)!=i));for(const r of '12345')console.log(r,list.filter(i=>i.r.includes(r)).length);
 await b.close()})();
