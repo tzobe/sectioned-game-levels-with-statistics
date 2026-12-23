@@ -29,6 +29,12 @@ return p.evaluate(async({L,C,N,PAL})=>{
    x.putImageData(D,0,0)}
   // ink outline
   const o=mk(S,S),ox=o.getContext('2d',{willReadFrequently:true});const w0=L[i].own?3:7;for(let a=0;a<24;a++)ox.drawImage(t,Math.cos(a*Math.PI/12)*w0,Math.sin(a*Math.PI/12)*w0);ox.globalCompositeOperation='source-in';ox.fillStyle='#1c1b26';ox.fillRect(0,0,S,S);ox.globalCompositeOperation='source-over';ox.drawImage(t,0,0);
+  // woodblock shading: hatched shadow lower right, worn light edge upper left, a few nicks
+  const layer=(dx,dy,fn)=>{const m=mk(S,S),q=m.getContext('2d');fn(q);q.globalCompositeOperation='destination-in';q.drawImage(t,0,0);q.globalCompositeOperation='destination-out';q.drawImage(t,dx,dy);return m};
+  const lines=(q,gap,w,c)=>{q.strokeStyle=c;q.lineWidth=w;q.beginPath();for(let a=-S;a<S*2;a+=gap){q.moveTo(a,0);q.lineTo(a-S*.7,S)}q.stroke()};
+  ox.drawImage(layer(-62,-44,q=>lines(q,15,4.5,'#1c1b26b0')),0,0);ox.drawImage(layer(-26,-20,q=>{q.fillStyle='#1c1b2655';q.fillRect(0,0,S,S)}),0,0);
+  ox.drawImage(layer(13,13,q=>{q.fillStyle='#fff3d880';q.fillRect(0,0,S,S)}),0,0);
+  {const m=mk(S,S),q=m.getContext('2d');let sd=i*97+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;q.strokeStyle='#1c1b2690';q.lineWidth=3.5;q.lineCap='round';for(let n=0;n<26;n++){const X=rnd()*S,Y=rnd()*S,l=8+rnd()*26,g=rnd()*3;q.beginPath();q.moveTo(X,Y);q.lineTo(X+l*Math.cos(g),Y+l*Math.sin(g));q.stroke()}q.fillStyle='#fff3d870';for(let n=0;n<60;n++){q.beginPath();q.arc(rnd()*S,rnd()*S,1.5+rnd()*3.5,0,7);q.fill()}q.globalCompositeOperation='destination-in';q.drawImage(t,0,0);ox.drawImage(m,0,0)}
   const e2=ox.getImageData(0,0,S,S).data;let a=S,bb=S,c=0,e=0;for(let y=0;y<S;y++)for(let q=0;q<S;q++)if(e2[(y*S+q)*4+3]>60){a=Math.min(a,q);c=Math.max(c,q);bb=Math.min(bb,y);e=Math.max(e,y)}
   const w=c-a+1,h=e-bb+1,k=(C-6)/Math.max(w,h),W=w*k,H=h*k,s=Math.floor(i/(N*N)),n=i%(N*N);
   if(!sheets[s])sheets[s]=mk(C*N,C*N);const sx=sheets[s].getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(o,a,bb,w,h,(n%N)*C+(C-W)/2,Math.floor(n/N)*C+(C-H)/2,W,H);

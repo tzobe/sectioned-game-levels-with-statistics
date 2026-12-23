@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The stolen hours</title>
+<meta name="claude:search" content="A story-driven hidden object game for phones. Five chapters of eight levels set in a feudal Japan ruled by alien machines, drawn like a woodblock print and lit by the player's own time of day. Find objects by name, shadow, riddle, memory or lantern light, beat the Keepers, and track detailed statistics. Similar to seek-and-find, hidden picture and I Spy games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+ <header id="top"><button id="bellBtn" aria-label="Bell progress"><span id="ring"></span></button><div id="topText"><h1>The stolen hours</h1><p id="topSub"></p></div><button id="gear" class="icon" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+ <main id="view" tabindex="-1"><p class="load">Winding the spring…</p></main>
+ <nav id="tabs"></nav>
+</div>
+<section id="play" hidden>
+ <div id="hud"><button id="pause" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div id="clock"><b id="time">0:00</b><i id="bar"><span></span></i></div><div id="count"></div><button id="zoom" class="icon" aria-label="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M10.500 7.500v6M7.500 10.500h6"/></svg></button></div>
+ <div id="stage"><canvas id="cv"></canvas><div id="combo" aria-live="polite"></div><div id="banner"></div></div>
+ <div id="tray"><div id="slots"></div><button id="hint" aria-label="Hint"></button></div>
+</section>
+<div id="over"></div>
+<script src="items.js"></script><script src="story.js"></script><script src="scenes.js"></script><script src="game.js"></script>
+</body></html>
