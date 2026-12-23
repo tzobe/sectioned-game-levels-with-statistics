@@ -10,14 +10,14 @@ const shuf=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]
 
 /* ---------- save ---------- */
 const KEY='stolen-hours-1';
-const fresh=()=>({v:1,era:0,n:0,intro:0,seen:{},lv:{},items:{},modes:{},reg:Array.from({length:12},()=>[0,0]),days:{},log:[],daily:{},tot:{found:0,miss:0,time:0,hints:0,score:0,fast:0,combo:0,wins:0,runs:0},snd:1,sky:'auto'});
+const fresh=()=>({v:1,era:0,n:0,intro:0,seen:{},lv:{},items:{},modes:{},reg:Array.from({length:12},()=>[0,0]),days:{},log:[],daily:{},tot:{found:0,miss:0,time:0,hints:0,score:0,fast:0,combo:0,wins:0,runs:0},snd:1,amb:1,voice:1,sky:'auto'});
 let S=fresh();try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v)S={...fresh(),...o}}catch(e){}
 let ref=null,saving=false,dirty=false;
 async function push(){if(!ref)return;if(saving){dirty=true;return}saving=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(dirty){dirty=false;push()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
 (async()=>{try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!db||!id)return;
  const r=db.doc('data/users/'+id+'/save'),q=await r.get();if(q.metadata&&q.metadata.fromCache&&!q.exists)return;const d=q.exists?q.data():null;ref=r;
- if(d&&(d.era>S.era||(d.era===S.era&&d.n>S.n))){const o=JSON.parse(JSON.stringify(d));S={...fresh(),...o};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!G){if(S.intro&&$('.story'))close();setPhase();show(tab)}}else if(S.n)push()}catch(e){}})();
+ if(d&&(d.era>S.era||(d.era===S.era&&d.n>S.n))){const o=JSON.parse(JSON.stringify(d));S={...fresh(),...o};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!G){if(S.intro&&$('.story')){hush();ambOff();close()}setPhase();show(tab)}}else if(S.n||S.era)push()}catch(e){}})();
 
 /* ---------- time of day ---------- */
 const autoPhase=()=>{const h=new Date().getHours();return h<5||h>=20?'night':h<8?'dawn':h<17?'day':'dusk'};
@@ -26,9 +26,31 @@ setInterval(()=>{if(setPhase()&&!G&&!$('#over').firstChild)show(tab)},30000);
 
 /* ---------- sound ---------- */
 let AC;const SCALE=[0,1,5,7,8,12,13,17,19,20,24];
-function tone(f,t=0,d=.5,v=.16,type='triangle'){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
+const ctx=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!='running'&&!document.hidden)AC.resume().catch(()=>{});return AC};
+function tone(f,t=0,d=.5,v=.16,type='triangle'){if(!S.snd)return;try{ctx();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
 const note=k=>293.7*2**(SCALE[Math.min(k,10)]/12);
 const sfx={hit:c=>{tone(note(c),0,.6);tone(note(c)*2,.02,.35,.06)},miss:()=>tone(95,0,.18,.22,'square'),win:()=>{[146.8,293.7,440,587].forEach((f,i)=>tone(f,i*.12,2.6,.14,'sine'))},lose:()=>[220,207,146].forEach((f,i)=>tone(f,i*.18,.6)),tick:()=>tone(880,0,.05,.05,'square')};
+
+// Soundscape: filtered noise for air, water and fire, plus small sounds now and then. No music.
+let amb=null,NB;const noise=()=>{if(!NB){NB=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate);const d=NB.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=b*.97+w*.03;d[i]=w*.35+b*3}const m=AC.sampleRate*.05|0;for(let i=0;i<m;i++){const k=i/m;d[i]=d[i]*k+d[d.length-m+i]*(1-k)}}const n=AC.createBufferSource();n.buffer=NB;n.loop=true;n.loopEnd=2.95;return n};
+function burst(f,d,v,q=1,to=f,t=0){if(!AC)return;const n=noise(),b=AC.createBiquadFilter(),g=AC.createGain(),s=AC.currentTime+t;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,s);b.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+d*.15);g.gain.exponentialRampToValueAtTime(.0005,s+d);n.connect(b).connect(g).connect(AC.destination);n.start(s,Math.random()*2);n.stop(s+d+.05)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const LITTLE={ // occasional sounds: [shortest gap, longest gap, what happens]
+ crackle:[.1,.7,()=>burst(rnd(1400,4200),.035,rnd(.05,.16),3)],drip:[1.2,4,()=>{const f=rnd(700,1300);tone(f,0,.12,.05,'sine');tone(f*1.6,.05,.1,.03,'sine')}],
+ cricket:[1,3.5,()=>{const f=rnd(3900,4500);for(let i=0;i<5;i++)tone(f,i*.055,.04,.018,'sine')}],crow:[7,16,()=>[0,.28,.56].slice(0,2+Math.random()*2|0).forEach(t=>burst(900,.17,.12,7,620,t))],
+ chime:[4,11,()=>[0,.13,.31].forEach(t=>tone(note(5+Math.random()*5|0)*2,t+Math.random()*.1,1.6,.028,'sine'))],pluck:[7,15,()=>{const k=Math.random()*6|0;tone(note(k)/2,0,1.6,.055);if(Math.random()<.5)tone(note(k+2)/2,.35,1.4,.04)}],
+ bell:[13,26,()=>[1,2.01,2.74,3.9].forEach((m,i)=>tone(98*m,0,4.5-i*.8,.075/(i+1),'sine'))],thunder:[8,17,()=>burst(150,2.6,.5,.7,50)],clack:[2.5,7,()=>{const n=1+Math.random()*3|0;for(let i=0;i<n;i++)burst(rnd(1000,1500),.05,.12,8,900,i*.16)}],
+ taiko:[5,11,()=>[0,.42,.63].forEach((t,i)=>tone(62-i*3,t,.5,.13,'sine'))],servo:[5,12,()=>burst(420,.5,.05,14,900)],whale:[8,17,()=>{tone(116,0,2.6,.035,'sine');tone(123.5,.5,2.8,.03,'sine')}]};
+const AIR={ // weather: [noise filter Hz, loudness, slow swell, little sounds]
+ dust:[260,.035,.3,['pluck','clack']],petals:[420,.05,.6,['chime','pluck']],leaves:[520,.07,.8,['crow','clack']],steam:[1500,.02,.3,['drip','clack']],fireflies:[240,.03,.3,['cricket','pluck']],embers:[360,.06,.3,['crackle','bell']],fog:[230,.06,.8,['bell','drip']],rain:[2400,.09,.15,['drip','pluck']],storm:[1500,.13,.4,['thunder','drip']],bubbles:[190,.07,.5,['drip','whale']],rocks:[170,.1,.7,['clack','taiko']],crows:[480,.06,.8,['crow','chime']],lanterns:[620,.025,.3,['taiko','chime']],confetti:[700,.03,.3,['taiko','clack']],snow:[340,.07,.9,['chime','bell']],sparks:[300,.06,.2,['crackle','servo']],spores:[130,.12,.6,['whale','servo']],rise:[200,.09,.9,['whale','chime']]};
+function ambOff(){if(!amb)return;const a=amb;amb=null;clearTimeout(a.t1);clearTimeout(a.t2);try{a.g.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>{a.n.stop();a.l.stop()},1500)}catch(e){}}
+function ambOn(w){ambOff();if(!S.snd||!S.amb||!AIR[w])return;try{ctx();const [f,v,sw,L]=AIR[w],n=noise(),b=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();b.type='lowpass';b.frequency.value=Math.max(420,f*1.7);g.gain.value=0;g.gain.setTargetAtTime(v*3.2,AC.currentTime,1.2);l.frequency.value=.09;lg.gain.value=f*.5*sw;l.connect(lg).connect(b.frequency);n.connect(b).connect(g).connect(AC.destination);n.start();l.start();const a=amb={n,l,g};L.forEach((k,i)=>{const [x,y,fn]=LITTLE[k],go=()=>{a['t'+(i+1)]=setTimeout(()=>{if(amb!=a)return;if(!document.hidden&&AC.state=='running'&&!speaking)fn();go()},rnd(x,y)*1000)};go()})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
+const doorSound=()=>{if(S.snd)try{ctx();burst(500,.7,.22,1.2,1100);burst(180,.12,.5,2,120,.72)}catch(e){}};
+// Narration: a Claude voice reads the story panels, if this app offers one
+let TTS=null,speaking=false;(async()=>{try{TTS=await claude.use('tts');if(TTS){TTS.onState(({state})=>{speaking=state=='speaking';const b=$('#say');if(b)b.textContent=speaking?'Stop voice':'Read aloud'});const b=$('#say');if(b)b.hidden=false;const q=$('#voiced');if(q)q.hidden=false}}catch(e){}})();
+const hush=()=>{try{TTS&&speaking&&TTS.stop()}catch(e){}speaking=false};
+async function narrate(p){if(!TTS)return;try{await TTS.speak(p.t+'. '+p.x,{voice:'buttery',rate:.92,language:'en'})}catch(e){if(e&&e.code=='not_granted'){TTS=null;const b=$('#say');if(b)b.hidden=true}}}
 
 /* ---------- levels ---------- */
 const lvId=(c,l)=>c*8+l,seals=b=>(b&1)+(b>>1&1)+(b>>2&1);
@@ -91,7 +113,7 @@ async function start(job){ // job:{c,layout,land,v,seed,title,key?,daily?}
  b.obj=b.obj.filter(o=>!o.kill);if(c.mode=='final')t.forEach((o,k)=>o.kind=['name','shape','clue'][k/(t.length/3)|0]);
  G={job,c,bg,obj:b.obj,glow:P.glow,all:t.slice(),left:t.slice(),kinds:b.kinds,scene:mkc(1000*SC,1400*SC),t:0,limit:c.limit||0,miss:0,hints:3,used:0,combo:0,best:0,score:0,finds:[],last:0,recent:[],z:1,px:0,py:0,fx:[],lan:{x:500,y:700},run:0,over:0,block:0,peek:c.mode=='memory'?6+c.n*.8:0,stage:0,wx:weather(job.w)};
  renderScene();size();slots();hud();$('#banner').innerHTML='';$('#combo').textContent='';
- doors(job.title,MODES[c.mode].n);if(c.mode=='final')setTimeout(()=>G&&G.job==job&&taunt(0),1300);const me=G;setTimeout(()=>{if(G==me&&!over.firstChild)G.run=1},reduce?500:1100);prev=performance.now();requestAnimationFrame(loop)}
+ doors(job.title,MODES[c.mode].n);doorSound();ambOn(job.w);if(c.mode=='final')setTimeout(()=>G&&G.job==job&&taunt(0),1300);const me=G;setTimeout(()=>{if(G==me&&!over.firstChild)G.run=1},reduce?500:1100);prev=performance.now();requestAnimationFrame(loop)}
 const TAUNT=['Name what is mine.','Now their shadows. You will not know them.','Last, my riddles. Nobody has ever got this far.'];
 function taunt(i){const ch=CHAPTERS[G.c.chap];$('#banner').innerHTML=`<p>${mask(ch.id)}<span>${TAUNT[i]}</span></p>`;const g=G;setTimeout(()=>{if(G==g)$('#banner').innerHTML=''},3200)}
 let VW=1,VH=1,DPR=1,B=1;
@@ -172,7 +194,7 @@ function ambient(v,dt,now){const d=WX[G.job.w],lit=PHASES[phase].lit,T=now/1000;
 function doors(title,sub){const s=$('#stage'),d=document.createElement('div');d.className='doors';d.innerHTML=`<i></i><i></i><p><b>${esc(title)}</b>${esc(sub)}</p>`;s.append(d);setTimeout(()=>d.classList.add('open'),reduce?500:900);setTimeout(()=>d.remove(),reduce?700:1900)}
 
 /* ---------- end of a level ---------- */
-function end(win,why){if(G.over)return;G.over=1;G.need=1;win?sfx.win():sfx.lose();const g=G,c=g.c,j=g.job,secs=g.t,n=g.finds.length,T=S.tot,d=day();
+function end(win,why){if(G.over)return;G.over=1;G.need=1;ambOff();win?sfx.win():sfx.lose();const g=G,c=g.c,j=g.job,secs=g.t,n=g.finds.length,T=S.tot,d=day();
  let b=0;if(win){b=1;if(g.miss<=3)b|=2;if(c.par?secs<=c.par:g.limit-g.t>=c.left)b|=4}
  S.n++;T.runs++;if(win)T.wins++;T.found+=n;T.miss+=g.miss;T.time+=secs;T.hints+=g.used;T.score+=g.score;T.combo=Math.max(T.combo,g.best);
  const m=S.modes[c.mode]=S.modes[c.mode]||{r:0,w:0,n:0,t:0};m.r++;if(win)m.w++;m.n+=n;
@@ -198,17 +220,21 @@ function sheet(h){over.innerHTML=`<div class="sheet" role="dialog" aria-modal="t
   else if(a=='again'){const j=G.job;G=null;start({...j,seed:j.daily?j.seed:Math.random()*1e9|0})}
   else if(a=='quit')leave();else if(a=='close')close();else if(a=='go')start(job);
   else if(a=='next'){const k=G.job.key;leave();if(k%8==7){const c=k/8|0,C=CHAPTERS[c],L=[{l:C.map[0],k:C.map[1],m:C.id,t:`The ${C.hour} returns`,x:C.outro}];if(c==4)story([...L,...ENDING],()=>{tab='stats';show('stats')});else story(L,()=>openChapter(c+1))}else{const c=k/8|0,C=CHAPTERS[c];if(k%8==C.turn&&!S.seen['m'+c]){S.seen['m'+c]=1;save();story(C.mid,()=>brief(k+1))}else brief(k+1)}}}}
-function leave(){G=null;close();$('#play').hidden=true;$('#app').hidden=false;setPhase();show(tab)}
-function story(P,then){let i=0;const draw=()=>{const p=P[i],o=paint(p.l,p.k,i*2+1,phase,1);over.innerHTML=`<div class="story" role="dialog" aria-modal="true"><img alt="" src="${svgURL(o.svg)}"><div class="tx">${p.m?`<div class="who">${mask(p.m)}</div>`:''}<h2>${esc(p.t)}</h2><p>${esc(p.x)}</p><div class="acts">${i<P.length-1?'<button class="btn alt" id="sk">Skip</button>':''}<button class="btn" id="nx">${i<P.length-1?'Next':'Go on'}</button></div></div></div>`;
-  over.onclick=null;$('#nx').onclick=()=>{if(++i<P.length)draw();else{close();then()}};const s=$('#sk');if(s)s.onclick=()=>{close();then()}};draw()}
+function leave(){ambOff();G=null;close();$('#play').hidden=true;$('#app').hidden=false;setPhase();show(tab)}
+function story(P,then){let i=0;ambOn(P[0].l=='gate'||P[0].l=='terrace'?'fog':'spores');const fin=()=>{hush();ambOff();close();then()};const draw=()=>{const p=P[i],o=paint(p.l,p.k,i*2+1,phase,1);over.innerHTML=`<div class="story" role="dialog" aria-modal="true"><img alt="" src="${svgURL(o.svg)}"><div class="tx">${p.m?`<div class="who">${mask(p.m)}</div>`:''}<h2>${esc(p.t)}</h2><p>${esc(p.x)}</p><button class="say" id="say" ${TTS?'':'hidden'}>Read aloud</button><div class="acts">${i<P.length-1?'<button class="btn alt" id="sk">Skip</button>':''}<button class="btn" id="nx">${i<P.length-1?'Next':'Go on'}</button></div></div></div>`;
+  over.onclick=null;$('#nx').onclick=()=>{hush();sfx.hit(i%5);if(++i<P.length)draw();else fin()};const s=$('#sk');if(s)s.onclick=fin;
+  $('#say').onclick=()=>{if(speaking){hush();S.voice=0}else{S.voice=1;narrate(p)}save()};if(S.voice)narrate(p)};draw()}
+// Title card: the first tap also unlocks sound and voice, which phones only allow after a touch
+function title(then){const o=paint('gate','spire',3,phase,1);over.innerHTML=`<div class="story title" role="dialog" aria-modal="true"><img alt="" src="${svgURL(o.svg)}"><div class="tx"><h2>The stolen hours</h2><p>Five hours were taken from the night. One small tea servant is going to find them.</p><div class="acts"><button class="btn wide" id="voiced" ${TTS?'':'hidden'}>Begin, and read it to me</button><button class="btn wide alt" id="plain">Begin and read it myself</button></div></div></div>`;over.onclick=null;const go=v=>{S.voice=v;ctx();sfx.win();story(PROLOGUE,then)};$('#voiced').onclick=()=>go(1);$('#plain').onclick=()=>go(0)}
+const beginning=()=>title(()=>{S.intro=1;save();if(!S.lv[0])brief(0)});
 function openChapter(c){const C=CHAPTERS[c],go=()=>{S.seen[c]=1;save();brief(c*8)};story([{l:C.levels[1][3],k:C.levels[1][4],t:C.name,x:C.intro},{l:C.levels[7][3],k:C.levels[7][4],m:C.id,t:C.keeper,x:`Keeper of the ${C.hour}. Seven doors stand between you.`}],go)}
 function brief(k){const c=k/8|0,l=k%8,C=CHAPTERS[c],L=C.levels[l];if(!S.seen[c]&&l==0)return openChapter(c);const cfg=config(L[5],Math.min(1,(c*7+l*1.4)/38),c),M=MODES[L[5]],o=S.lv[k];
  job={c:cfg,layout:L[3],land:L[4],w:L[6],v:k,seed:Math.random()*1e9|0,title:L[0],key:k};
  sheet(`<img class="scene" alt="" src="${svgURL(paint(L[3],L[4],k,phase).svg)}"><div class="hd">${mask(l==7?C.id:l>=C.turn?C.friend:'tomo')}<div><p>Chapter ${c+1}, level ${l+1}</p><h2>${esc(L[0])}</h2></div></div><p>${esc(L[1])}</p><div class="rule">${sp(M.i)}<span><b>${M.n}</b>${M.d}</span></div><ul class="goals">${goals(cfg).map((t,i)=>`<li class="${o&&o.b>>i&1?'on':''}"><span class="seal ${o&&o.b>>i&1?'on':''}"></span>${t}</li>`).join('')}</ul>${o?`<p class="s">Best score ${o.s}, best time ${fmt(o.t)}</p>`:''}<div class="acts"><button class="btn alt" data-a="close">Not yet</button><button class="btn" data-a="go">Begin</button></div>`)}
 $('#gear').onclick=settings;
-function settings(){sheet(`<h2>Settings</h2><div class="sw">Sound<button id="snd">${S.snd?'On':'Off'}</button></div><div><p>Sky</p><div class="chips three" style="margin-top:8px">${[['auto','My clock'],['dawn','Dawn'],['day','Day'],['dusk','Dusk'],['night','Night']].map(([k,n])=>`<button data-sky="${k}" aria-pressed="${S.sky==k}">${n}</button>`).join('')}</div></div><button class="btn alt" id="replay">Watch the intro again</button><claude-share></claude-share><button class="btn alt" id="wipe">Erase all progress</button><p class="s" style="font-size:14px">Some of the art is adapted from Microsoft Fluent Emoji (MIT licence).</p><div class="acts"><button class="btn" data-a="close">Done</button></div>`);
+function settings(){sheet(`<h2>Settings</h2><div class="sw">Sound effects<button id="snd">${S.snd?'On':'Off'}</button></div><div class="sw">Background sounds<button id="amb">${S.amb?'On':'Off'}</button></div>${TTS?`<div class="sw">Story voice<button id="vox">${S.voice?'On':'Off'}</button></div>`:''}<div><p>Sky</p><div class="chips three" style="margin-top:8px">${[['auto','My clock'],['dawn','Dawn'],['day','Day'],['dusk','Dusk'],['night','Night']].map(([k,n])=>`<button data-sky="${k}" aria-pressed="${S.sky==k}">${n}</button>`).join('')}</div></div><button class="btn alt" id="replay">Watch the intro again</button><claude-share></claude-share><button class="btn alt" id="wipe">Start over from the beginning</button><p class="s" id="wn" hidden>This erases your levels, seals, relics and records on every device, then plays the intro. It can't be undone.</p><p class="s" style="font-size:14px">Some of the art is adapted from Microsoft Fluent Emoji (MIT licence).</p><div class="acts"><button class="btn" data-a="close">Done</button></div>`);
  $('#snd').onclick=e=>{S.snd=S.snd?0:1;save();e.target.textContent=S.snd?'On':'Off';if(S.snd)sfx.hit(3)};over.querySelectorAll('[data-sky]').forEach(b=>b.onclick=()=>{S.sky=b.dataset.sky;save();setPhase();show(tab);settings()});
- $('#replay').onclick=()=>story(PROLOGUE,()=>{});let arm=0;$('#wipe').onclick=e=>{if(!arm){arm=1;e.target.textContent='Tap again to erase everything';return}const era=S.era+1;S={...fresh(),era,intro:1};save();close();tab='map';show('map')}}
+ $('#amb').onclick=e=>{S.amb=S.amb?0:1;save();e.target.textContent=S.amb?'On':'Off'};if($('#vox'))$('#vox').onclick=e=>{S.voice=S.voice?0:1;save();e.target.textContent=S.voice?'On':'Off'};$('#replay').onclick=()=>title(()=>{});let arm=0;$('#wipe').onclick=e=>{if(!arm){arm=1;e.target.textContent='Yes, erase everything and start over';$('#wn').hidden=false;return}S={...fresh(),era:S.era+1,snd:S.snd,amb:S.amb,sky:S.sky};save();close();setPhase();show('map');beginning()}}
 
 /* ---------- screens ---------- */
 let tab='map';const TABS=[['map','Journey','torii'],['dojo','Practice','bow-and-arrow'],['album','Relics','codex'],['stats','Records','abacus']];
@@ -251,4 +277,4 @@ function line(){const el=$('#ln'),L=S.log.slice(-30);if(!el||!L.length)return;co
  el.onpointerdown=el.onpointermove=e=>{const x=e.clientX-el.getBoundingClientRect().left;let k=0;P.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(P[k][0]-x))k=i});draw(k);const l=L[k];$('#tip').textContent=`${new Date(l[0]).toLocaleDateString(undefined,{day:'numeric',month:'short'})}, ${MODES[l[1]].n}: ${l[4]}s per find, ${l[5]} found, ${l[6]} wrong taps`}}
 
 /* ---------- boot ---------- */
-loadSheets.then(()=>{show('map');if(!S.intro)story(PROLOGUE,()=>{S.intro=1;save();if(!S.lv[0])brief(0)})}).catch(()=>{$('#view').innerHTML='<p class="load">The artwork did not load. Check your connection and reopen the game.</p>'});
+loadSheets.then(()=>{show('map');if(!S.intro)beginning()}).catch(()=>{$('#view').innerHTML='<p class="load">The artwork did not load. Check your connection and reopen the game.</p>'});
