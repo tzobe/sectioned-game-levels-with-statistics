@@ -1,0 +1,10 @@
+{
+  "name": "stolen-hours",
+  "private": true,
+  "description": "A story-driven hidden object game for phones",
+  "scripts": { "sprites": "node tools/sprites.js" },
+  "devDependencies": {
+    "@iconify-json/fluent-emoji": "1.2.7",
+    "playwright": "*"
+  }
+}

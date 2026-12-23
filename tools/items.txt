@@ -1,0 +1,173 @@
+teapot|Iron teapot|Short, stout, and always about to pour.|13|1.1
+sake|Sake cup|Two of these make a toast.|13|.9
+pot-of-food|Stew pot|A whole village eats from it.|13|1.1
+kitchen-knife|Cook's knife|The sharpest thing in the kitchen.|3
+garlic|Garlic|Vampires cross the road to avoid it.|13|.8
+eggplant|Aubergine|Purple coat, green hat.|13
+onion|Onion|Peel it and weep.|13|.9
+mushroom|Red mushroom|A red cap with white spots.|12|.9
+brown-mushroom|Shiitake|A brown umbrella for beetles.|13|.9
+tangerine|Mandarin|Winter's orange coin, already sliced inside.|13|.9
+chestnut|Chestnut|A smooth brown nut from a spiky house.|12|.8
+sheaf-of-rice|Rice sheaf|A golden bundle, bowed by its own weight.|1|1.1
+rice-ball|Rice ball|A white triangle in a seaweed apron.|13|.9
+rice-cracker|Rice cracker|Round, salty, and wrapped in a dark strip.|13|.9
+dango|Dango|Three dumplings on one stick.|13|.9
+sushi|Sushi|The sea on a small pillow of rice.|3|.9
+bento-box|Bento box|Lunch that lives in tidy rooms.|3
+fish-cake-with-swirl|Fish cake|White disc, pink whirlpool.|3|.8
+steaming-bowl|Noodle bowl|Slurp loudly. It is polite.|3
+chopsticks|Chopsticks|Twins who pick up dinner together.|13
+fish|Blue fish|It never blinks.|13
+shrimp|Shrimp|A small pink comma.|3|.8
+crab|Crab|It walks sideways everywhere.|35
+octopus|Octopus|Eight arms and three hearts.|35|1.1
+squid|Squid|It writes its escape in ink.|35|1.1
+spiral-shell|Seashell|Hold it to your ear.|35|.9
+jellyfish|Jellyfish|A parasol that stings.|5
+coral|Coral|It looks like a plant and builds a city.|5
+broom|Broom|It clears the temple steps every dawn.|14|1.3
+bucket|Bucket|The well knows it best.|1|1.1
+basket|Basket|Do not put all your eggs in it.|13
+jar|Jar|Glass walls, screw-on roof.|3|.9
+lotus|Lotus|It rises spotless from the mud.|14
+cherry-blossom|Cherry blossom|It falls at its most beautiful.|124|.9
+maple-leaf|Maple leaf|Autumn's red hand.|12|.9
+wilted-flower|Wilted flower|It waited too long for the sun.|24
+pine-decoration|Bamboo and pine|Three cut stems that greet the new year.|13|1.1
+butterfly|Butterfly|It used to be a caterpillar.|12|.9
+beetle|Beetle|A small samurai in lacquered armour.|12|.8
+snail|Snail|It is always home.|12|.8
+spider|Spider|Eight legs and a talent for corners.|24|.8
+spider-web|Cobweb|A silk trap in the corner.|24
+frog|Frog|Its name also means to return.|1
+turtle|Turtle|Ten thousand years, says the legend.|1
+lizard|Lizard|It leaves its tail behind in emergencies.|2
+snake|Snake|All neck.|2
+scorpion|Scorpion|The trouble is in its tail.|2|.9
+bat|Bat|It sleeps upside down.|24
+owl|Owl|Awake all night, asking who.|24
+black-cat|Black cat|Do not let it cross your path.|34|1.1
+rat|Rat|First in the zodiac, by cheating.|34
+blackbird|Crow|It remembers your face.|24
+feather|Feather|A bird's lost letter.|24|.9
+nest-with-eggs|Nest|Three future songs lie in it.|1
+axe|Axe|It makes short work of long logs.|12
+wood|Firewood|It is waiting for the winter.|1
+rock|Rock|It beats scissors.|2|.9
+bone|Bone|A dog would bury it.|25|.9
+skull|Skull|Everyone carries one and few have seen it.|24
+ghost|Ghost|It wears a sheet and says boo.|34
+ogre|Oni mask|A red devil with a bad temper.|34|1.1
+goblin|Tengu mask|The longest nose on the mountain.|24|1.1
+japanese-dolls|Court dolls|An emperor and empress on a small shelf.|13|1.1
+carp-streamer|Carp streamer|Fish that swim in the wind.|1|1.1
+wind-chime|Wind chime|The breeze's doorbell.|13
+red-paper-lantern|Paper lantern|A red glow over the tavern door.|13|1.1
+kimono|Kimono|It needs a sash and a lot of patience.|3|1.1
+flower-playing-cards|Flower card|A moon you can hold in a winning hand.|3|.9
+kite|Kite|It flies highest against the wind.|1|1.1
+yo-yo|Yo-yo|What goes down comes back up.|3|.8
+game-die|Die|It has six faces and no opinion.|3|.8
+chess-pawn|Pawn|The smallest soldier on the board.|2|.9
+nesting-dolls|Nesting doll|She keeps a smaller self inside.|3
+puzzle-piece|Puzzle piece|Useless without its neighbours.|3|.9
+long-drum|Long drum|You hit it and people march.|2|1.1
+flute|Flute|A row of holes that sings.|13
+violin|Fiddle|It cries when you draw a bow across it.|3|1.1
+postal-horn|Post horn|A brass coil that announces the mail.|2
+bell|Hand bell|It has a tongue but cannot speak.|34|.9
+candle|Candle|Tall when young and short when old.|24|.9
+diya-lamp|Oil lamp|A small flame in a clay dish.|14|.9
+prayer-beads|Prayer beads|A hundred and eight small worries on a string.|4
+nazar-amulet|Blue amulet|A blue eye that guards you.|3|.8
+amphora|Amphora|A jar with two ears.|34|1.1
+funeral-urn|Urn|The last house anyone moves into.|4
+coffin|Coffin|The one who uses it never sees it.|4|1.1
+crown|Crown|Heavy is the head that wears it.|24|.9
+ring|Ring|A small circle that asks a big question.|3|.7
+gem-stone|Gem|Coal that handled pressure very well.|35|.8
+coin|Coin|A head, a tail, and no body.|3|.7
+money-bag|Money bag|A burglar's favourite sack.|3
+old-key|Old key|Rusty, ornate, and the lock is long gone.|24|.9
+key|Key|It has teeth but never bites.|23|.8
+locked|Padlock|It keeps its mouth shut on a gate.|23|.9
+chains|Chain|Only as strong as its weakest link.|24
+knot|Rope knot|Tie this so you do not forget.|1|.9
+hook|Hook|A bent finger of steel.|23|.8
+crossed-swords|Crossed swords|Two old rivals, forever in a clash.|2|1.1
+dagger|Dagger|A short blade for a quiet betrayal.|24
+shield|Shield|The knight hides behind it.|2
+bow-and-arrow|Bow and arrow|It sends its only friend far away.|2|1.1
+bomb|Bomb|Round, black, and short of time.|2|.9
+pick|Pickaxe|The miner's two-pointed smile.|2
+hammer|Hammer|To it, everything looks like a nail.|13
+wrench|Wrench|It has a tight grip on nuts.|15
+gear|Gear|It turns, so its neighbour must too.|45|.9
+nut-and-bolt|Nut and bolt|A screw and its steel collar.|15|.8
+clamp|Clamp|It squeezes until the glue dries.|1|.9
+carpentry-saw|Saw|All teeth and no mouth.|1
+screwdriver|Screwdriver|It gets ahead by going round in circles.|15
+ladder|Ladder|Walking under it is bad luck.|14|1.3
+mouse-trap|Mousetrap|The cheese is never really free.|3
+scissors|Scissors|Two blades that meet to separate others.|13|.9
+sewing-needle|Needle and thread|It has an eye and a long tail.|1|.9
+thread|Spool of thread|It gets thinner the more it gives.|13|.8
+yarn|Ball of yarn|A kitten's sworn enemy.|3|.9
+mirror|Hand mirror|It copies everything you do.|3|1.1
+hair-pick|Comb|All teeth, and it bites only knots.|3|.8
+scroll|Scroll|A letter that rolls itself up.|24
+closed-book|Red book|A shut red cover.|4
+open-book|Open book|It has a spine and shows you its pages.|4
+books|Stack of books|A small tower of stories.|4
+paintbrush|Paintbrush|Bristles and a lot of ideas.|3|.9
+abacus|Abacus|A calculator that runs on beads.|3
+balance-scale|Scales|They weigh one thing against another.|34|1.1
+compass|Compass|It always knows where north is.|2|.9
+telescope|Telescope|It brings the stars closer.|4|1.2
+magnifying-glass-tilted-left|Magnifying glass|The detective's third eye.|34
+crystal-ball|Crystal ball|It saw you coming.|34
+hourglass-not-done|Hourglass|Time runs through its narrow waist.|45
+alembic|Alembic|An alchemist's bubbling glass.|4
+test-tube|Test tube|A thin glass for thin liquids.|45
+microscope|Microscope|It makes a giant of a flea.|4|1.1
+magnet|Magnet|Opposites find it attractive.|5|.9
+light-bulb|Light bulb|It appears over your head with an idea.|35|.9
+battery|Battery|A plus on one end, a minus on the other.|35|.8
+electric-plug|Plug|Two prongs looking for a wall.|5|.9
+satellite-antenna|Dish antenna|A great bowl that eats signals.|5|1.1
+satellite|Satellite|It fell from its orbit and into a field.|5|1.1
+robot|Robot head|It says beep and means it.|15|1.1
+alien|Visitor|Big black eyes, small polite mouth.|5
+alien-monster|Pixel invader|It marches sideways and down.|35
+flying-saucer|Flying saucer|It borrows cows.|15|1.1
+mechanical-arm|Machine arm|It lifts, and never tires.|15|1.1
+mechanical-leg|Machine leg|It walked here without its owner.|15|1.1
+anatomical-heart|Heart|It beats, and this one has no chest.|45|.9
+brain|Brain|A pink walnut with opinions.|5|.9
+eye|Eye|Its lid is its only blanket.|45|.8
+lungs|Lungs|Two bags that borrow the wind.|5
+dna|Helix|A twisted ladder that built you.|5
+microbe|Microbe|Too small to see, until now.|5|.9
+comet|Comet|A snowball with a tail of light.|5
+ringed-planet|Ringed planet|It wears a hoop round its waist.|5|1.1
+crescent-moon|Crescent moon|A thin smile in the night.|45
+glowing-star|Star|It is already gone when you see it.|45|.9
+radio|Radio|It talks all day and never listens.|3|1.1
+television|Television|A glass window into other rooms.|3|1.1
+floppy-disk|Floppy disk|You know it from the save button.|35|.8
+joystick|Joystick|One stick, one button, many lives.|35
+videocassette|Tape|Be kind and rewind.|3|.9
+syringe|Syringe|You will only feel a small pinch.|5|.9
+military-helmet|Soldier's helmet|A green shell for a frightened head.|2
+trident-emblem|Trident|The sea god's three-pointed fork.|24|1.1
+anchor|Anchor|It keeps a ship from wandering.|3|1.1
+moai|Stone head|An island full of these stares at the sea.|4|1.1
+meat-on-bone|Roast meat|A feast with its own handle.|2
+world-map|Map|It has rivers without water.|2|1.1
+wheel|Wheel|It gets tired, but it goes on.|2
+canoe|Canoe|A slim boat for a paddle.|1|1.2
+fox|Fox|It borrowed a shrine and never left.|24
+wolf|Wolf|The forest's grey rumour.|2
+dragon|Dragon|It guards rain in this country and gold in others.|2|1.1
+honeybee|Honeybee|It dances to give directions.|1|.7
